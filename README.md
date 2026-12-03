@@ -56,7 +56,7 @@ You bounce on your own; steer onto ledges. Cracked ledges crumble after one boun
 
 ## Stanford Bike Surfer
 
-It's 9:58 and lecture starts at 10. Switch between three bike lanes to pass slower cyclists and campus tours (the guide walks backwards), hop dropped rental scooters, duck low oak branches, and take the yellow ramps onto Marguerite shuttle roofs. Units are the score: 180 and you graduate. Coffee pulls in nearby units for 8 seconds; a helmet absorbs one crash. Every row of obstacles leaves at least one open lane. Keyboard: arrows or WASD, P to pause.
+It's 9:58 and lecture starts at 10. Switch between three bike lanes to pass slower cyclists and campus tours (the guide walks backwards), hop dropped rental scooters, duck low oak branches, and take the yellow ramps onto Marguerite shuttle roofs. Units are the score: 180 and you graduate. The header shows your unit count against 180, and the game-over card recaps units (with progress to graduation), distance, best ride and most units. Crashing into a cyclist or tour plays a slow-motion pile-up: you vault the handlebars, they topple with dizzy stars, and your notes and units scatter. A well-timed hop can clear a cyclist; the rider turns see-through when something is right ahead. Coffee pulls in nearby units for 8 seconds; a helmet absorbs one crash. Every row of obstacles leaves at least one open lane. Keyboard: arrows or WASD, P to pause.
 
 ---
 
