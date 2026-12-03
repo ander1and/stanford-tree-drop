@@ -1,24 +1,26 @@
 # Stanford Arcade
 
-Three small browser games with a Stanford twist. Everything is plain HTML, CSS and JavaScript, with no build step.
+Four small browser games with a Stanford twist. Everything is plain HTML, CSS and JavaScript, with no build step.
 
 | Game | Folder | What it is |
 |------|--------|------------|
 | Stanford Tree Drop | [`tree-drop/`](tree-drop/) | Suika-style merging game: drop alums and combine matches up to Larry Page |
 | Stanford Connections | [`connections/`](connections/) | Group 16 campus words into four hidden categories; three puzzles |
 | Hoover Tower Climb | [`hoover-climb/`](hoover-climb/) | Doodle Jump-style climb up Hoover Tower to the observation deck |
+| Stanford Bike Surfer | [`bike-surfer/`](bike-surfer/) | Subway Surfers-style lane runner: late for class in the campus bike lanes |
 
-The root `index.html` is a hub page linking to all three.
+The root `index.html` is a hub page linking to all four.
 
 ## Play
 
 Open `index.html` in a browser, or turn on GitHub Pages (Settings → Pages → deploy from the `main` branch). The arcade is then at `https://<user>.github.io/stanford-tree-drop/`.
 
-### Hoover Tower Climb on phones
+### Hoover Tower Climb and Bike Surfer on phones
 
-On a phone the climb fills the whole screen like an app:
+On a phone both games fill the whole screen like an app:
 
-- Hold the left or right half of the screen to steer, or choose **Steer by tilting** on the start screen.
+- Climb: hold the left or right half of the screen to steer, or choose **Steer by tilting** on the start screen.
+- Bike Surfer: swipe left or right to switch lanes, up to hop, down to duck.
 - It pauses itself when you switch apps, keeps the screen awake while you play, and buzzes on hits (Android).
 - From GitHub Pages you can add it to your home screen (Share → Add to Home Screen on iPhone, or Install app on Android). It then opens full screen and works offline.
 
@@ -51,6 +53,10 @@ Pick four tiles and submit. Four mistakes ends the round. Progress and results a
 ## Hoover Tower Climb
 
 You bounce on your own; steer onto ledges. Cracked ledges crumble after one bounce, window-washer planks slide, and carillon springs launch you high. Pigeons appear from about 35 ft, and lightning strikes near the top. Reach the observation deck at 250 ft to ring the carillon.
+
+## Stanford Bike Surfer
+
+It's 9:58 and lecture starts at 10. Switch between three bike lanes to pass slower cyclists and campus tours (the guide walks backwards), hop dropped rental scooters, duck low oak branches, and take the yellow ramps onto Marguerite shuttle roofs. Units are the score: 180 and you graduate. Coffee pulls in nearby units for 8 seconds; a helmet absorbs one crash. Every row of obstacles leaves at least one open lane. Keyboard: arrows or WASD, P to pause.
 
 ---
 
