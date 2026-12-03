@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanford Connections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brisk daily puzzle, campus in-jokes, clean as a good newspaper games page
+   IDEA: sandstone tiles of the Main Quad you group into four
+   PICTURE: the 4x4 board itself, right under the title
+   COLOUR and TYPE: cardinal band, white ground, sandstone tiles; solved groups in sandstone gold, palm green, sky blue, cardinal; Fredoka titles, Source Sans 3 tiles
+   LAYOUT: one calm centred column: title, puzzle picker, board, mistakes, buttons */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141011);--ink:light-dark(#1f1a1a,#f3ecea);--muted:light-dark(#6d6262,#b9aeac);
+  --card:#8c1515;--tile:light-dark(#efe4d0,#3a302a);--tileInk:light-dark(#2a2018,#f3ebe2);--sel:light-dark(#5b4a3f,#e9dccb);--selInk:light-dark(#fff,#1b1512);
+  --g0:#e8c66a;--g1:#8cc47a;--g2:#8ec5e8;--g3:#d97a7a;--line:light-dark(#e6dcd8,#3a3030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{background:var(--card);color:#fff;padding:22px max(4vw,16px) 20px}
+.band .in{max-width:620px;margin:0 auto}
+h1{font:700 clamp(32px,6vw,46px)/1.05 Fredoka,system-ui,sans-serif;margin:0}
+.band p{margin:6px 0 0;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:18px max(4vw,12px) 40px}
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.picker button{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:6px 16px}
+.picker button[aria-pressed=true]{border-color:var(--card);background:var(--card);color:#fff}
+.picker .done::after{content:" ✓"}
+.hint{margin:0 0 10px;color:var(--muted)}
+#solved{display:grid;gap:8px;margin-bottom:8px}
+.group{border-radius:12px;padding:12px 14px;text-align:center;color:#1d1717;animation:rise .35s ease-out}
+.group b{display:block;font:600 18px/1.2 Fredoka,system-ui,sans-serif}
+.group span{display:block;font-size:15px}
+.group small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+@keyframes rise{from{transform:scale(.92);opacity:0}}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{min-height:76px;border:0;border-radius:12px;background:var(--tile);color:var(--tileInk);font:700 16px/1.15 "Source Sans 3",system-ui,sans-serif;
+  padding:6px;cursor:pointer;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;box-shadow:none;transition:transform .1s,background .15s}
+.tile.long{font-size:14px}
+.tile[aria-pressed=true]{background:var(--sel);color:var(--selInk)}
+.tile:active{transform:scale(.96)}
+.tile.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.tile.shake,.group{animation:none}}
+.status{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 10px;min-height:28px}
+.dots{display:flex;gap:6px}.dots i{width:13px;height:13px;border-radius:50%;background:var(--sel);display:block}.dots i.used{background:var(--line)}
+#msg{text-align:center;min-height:24px;font-weight:600;margin:0 0 8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font:600 16px/1 Fredoka,system-ui,sans-serif;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.tile:focus-visible{outline:3px solid #e8c66a;outline-offset:2px}
+#end{display:none;text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#end.show{display:block}
+#end h2{font:700 26px/1.1 Fredoka,system-ui,sans-serif;margin:0 0 8px}
+#grid{font-size:22px;line-height:1.2;letter-spacing:2px;margin:8px 0 14px;white-space:pre}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+@media (max-width:420px){.tile{min-height:68px;font-size:14px}.tile.long{font-size:12.5px}}
+.home{color:#fff;opacity:.85;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:6px}.home:hover{opacity:1;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <a class="home" id="homeLink" href="../" hidden>← All Stanford games</a>
+    <h1>Stanford Connections</h1>
+  <p>Find four groups of four. Every group is pure Farm.</p>
+</div></div>
+<main>
+  <div class="picker" id="picker" role="group" aria-label="Choose puzzle"></div>
+  <p class="hint">Pick four tiles and hit Submit. Four mistakes and the board reveals itself.</p>
+  <div id="solved"></div>
+  <div id="board"></div>
+  <div class="status"><span>Mistakes left</span><div class="dots" id="dots"></div></div>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div class="actions">
+    <button id="shuffle">Shuffle</button>
+    <button id="clear">Deselect all</button>
+    <button id="submit" class="primary" disabled>Submit</button>
+  </div>
+  <div id="end">
+    <h2 id="endTitle"></h2>
+    <div id="grid"></div>
+    <div class="actions"><button id="copy">Copy results</button><button id="reset">Play again</button></div>
+  </div>
+  <p class="note">Unofficial fan puzzle, not affiliated with Stanford University. Your progress is kept in this browser.</p>
+</main>
+
+<script>
+{
+const PUZZLES=[
+ {name:'Puzzle 1',groups:[
+  {t:'Stanford traditions',items:['Fountain Hopping','Full Moon on the Quad','Wacky Walk','Big Game'],f:'Big Game is the annual football game against Cal.'},
+  {t:'Undergrad residence halls',items:['Toyon','Roble','Crothers','Wilbur'],f:'Wilbur is named for president Ray Lyman Wilbur.'},
+  {t:'Campus libraries',items:['Green','Lathrop','Lane','Branner'],f:'Branner, the earth sciences library, began as the book collection of John Casper Branner.'},
+  {t:'Stanford presidents',items:['Jordan','Kennedy','Hennessy','Levin'],f:'Jordan was the first; Levin became the 13th in 2024. Branner and Wilbur were presidents too.'}]},
+ {name:'Puzzle 2',groups:[
+  {t:'Started by Stanford people',items:['Google','Yahoo','Cisco','Instagram'],f:'All four trace back to Stanford students or staff.'},
+  {t:'Hoover ___',items:['Tower','Institution','House','Pavilion'],f:'Lou Henry Hoover House is the president’s residence.'},
+  {t:'Cardinal sports venues',items:['Maples','Sunken Diamond','Avery','Taube'],f:'Maples Pavilion, Sunken Diamond, Avery Aquatic Center, Taube Tennis Stadium.'},
+  {t:'Rodin bronzes on campus',items:['The Thinker','The Gates of Hell','Burghers of Calais','The Three Shades'],f:'The Burghers stand in Memorial Court; the Gates anchor the Rodin Sculpture Garden.'}]},
+ {name:'Puzzle 3',groups:[
+  {t:'Stanford quarterbacks',items:['Elway','Luck','Plunkett','Brodie'],f:'Plunkett won the Heisman in 1970.'},
+  {t:'Stanford golfers',items:['Woods','Wie','Watson','Zhang'],f:'Tiger Woods, Michelle Wie, Tom Watson, Rose Zhang.'},
+  {t:'Stanford swimmers',items:['Ledecky','Manuel','Thompson','Sanders'],f:'Katie Ledecky, Simone Manuel, Jenny Thompson, Summer Sanders.'},
+  {t:'Stanford head coaches',items:['VanDerveer','Harbaugh','Walsh','Shaw'],f:'Tara VanDerveer, Jim Harbaugh, Bill Walsh, David Shaw.'}]}];
+const COLORS=['var(--g0)','var(--g1)','var(--g2)','var(--g3)'],EMOJI=['🟨','🟩','🟦','🟥'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,S,sel=new Set();
+const key=i=>'stanford-connections-'+i;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(i){return{order:shuffle(PUZZLES[i].groups.flatMap(g=>g.items)),solved:[],mistakes:0,guesses:[],over:false,won:false}}
+function load(i){try{const s=JSON.parse(localStorage.getItem(key(i)));if(s&&s.order)return s}catch(e){}return fresh(i)}
+function save(){try{localStorage.setItem(key(cur),JSON.stringify(S))}catch(e){}}
+const groupOf=item=>PUZZLES[cur].groups.findIndex(g=>g.items.includes(item));
+
+function renderPicker(){
+  $('picker').innerHTML=PUZZLES.map((p,i)=>{let d=false;try{const s=JSON.parse(localStorage.getItem(key(i)));d=!!(s&&s.over)}catch(e){}
+    return`<button data-i="${i}" aria-pressed="${i===cur}" class="${d?'done':''}">${esc(p.name)}</button>`}).join('');
+}
+function render(){
+  const P=PUZZLES[cur];
+  $('solved').innerHTML=S.solved.map(gi=>{const g=P.groups[gi];
+    return`<div class="group" style="background:${COLORS[gi]}"><b>${esc(g.t)}</b><span>${g.items.map(esc).join(', ')}</span><small>${esc(g.f)}</small></div>`}).join('');
+  const left=S.order.filter(it=>!S.solved.includes(groupOf(it)));
+  $('board').innerHTML=left.map(it=>`<button class="tile${it.length>13?' long':''}" data-it="${esc(it)}" aria-pressed="${sel.has(it)}">${esc(it)}</button>`).join('');
+  $('board').style.display=left.length?'grid':'none';
+  $('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<S.mistakes?'used':''}"></i>`).join('');
+  $('submit').disabled=sel.size!==4||S.over;
+  $('shuffle').disabled=$('clear').disabled=S.over;
+  $('end').classList.toggle('show',S.over);
+  if(S.over){
+    $('endTitle').textContent=S.won?(S.mistakes===0?'Flawless. Very Cardinal of you.':'Solved!'):'Next time, Tree.';
+    $('grid').textContent=S.guesses.map(g=>g.g.map(gi=>EMOJI[gi]).join('')).join('\n');
+  }
+  renderPicker();
+}
+function say(t){$('msg').textContent=t;clearTimeout(say.t);if(t)say.t=setTimeout(()=>$('msg').textContent='',2200)}
+function submit(){
+  if(sel.size!==4||S.over)return;
+  const picked=[...sel],gs=picked.map(groupOf),sig=[...picked].sort().join('|');
+  if(S.guesses.some(g=>g.sig===sig)){say('Already guessed!');return}
+  S.guesses.push({g:gs,sig});
+  const counts={};gs.forEach(g=>counts[g]=(counts[g]||0)+1);const top=Math.max(...Object.values(counts));
+  if(top===4){
+    S.solved.push(gs[0]);sel.clear();
+    if(S.solved.length===4){S.over=true;S.won=true}
+    say('');
+  }else{
+    S.mistakes++;say(top===3?'One away…':'Not quite.');
+    document.querySelectorAll('.tile[aria-pressed=true]').forEach(t=>{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')});
+    if(S.mistakes>=4){S.over=true;S.won=false;sel.clear();
+      PUZZLES[cur].groups.forEach((g,i)=>{if(!S.solved.includes(i))S.solved.push(i)})}
+  }
+  save();setTimeout(render,top===4||S.over?0:420);
+}
+function open(i){cur=i;sel.clear();S=load(i);say('');render()}
+
+$('board').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||S.over)return;const it=t.dataset.it;
+  if(sel.has(it))sel.delete(it);else if(sel.size<4)sel.add(it);
+  t.setAttribute('aria-pressed',sel.has(it));$('submit').disabled=sel.size!==4});
+$('submit').addEventListener('click',submit);
+$('clear').addEventListener('click',()=>{sel.clear();render()});
+$('shuffle').addEventListener('click',()=>{const done=S.order.filter(it=>S.solved.includes(groupOf(it)));S.order=done.concat(shuffle(S.order.filter(it=>!done.includes(it))));save();render()});
+$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+$('reset').addEventListener('click',()=>{S=fresh(cur);sel.clear();save();render()});
+$('copy').addEventListener('click',async()=>{
+  const txt=`Stanford Connections · ${PUZZLES[cur].name}\n`+$('grid').textContent;
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied!'}catch(e){$('copy').textContent='Copy failed'}
+  setTimeout(()=>$('copy').textContent='Copy results',1600)});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('button'))submit()});
+open(0);
+}
+</script>
+<script>try{if(window.top===window)document.getElementById('homeLink').hidden=false}catch(e){}</script>
+</body>
+</html>
